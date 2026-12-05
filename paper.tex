@@ -1,0 +1,176 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
+\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}\newcommand{\emb}{\sqsubseteq_{\rm ind}}
+\newcommand{\epi}{\leq_{\rm epi}}\newcommand{\aug}{\varepsilon}
+\hypersetup{pdftitle={Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+We give an affirmative answer to Question~1.2 of Gao, Li, Nies and Paolini. The quotient relation on countable abelian groups is a complete analytic quasi-order, already on torsion-free groups. We associate a group $G_A$ to a countable graph $A$ so that $G_A$ maps onto $G_B$ exactly when $A$ embeds as an induced subgraph of $B$. The construction linearizes the tree of finite tuples. A map nonzero at the root preserves an infinite branch, while a fixed family of diagrams vanishing at the root supplies all the generators needed for surjectivity. Distinct primes encode the diagram in one abelian group. A single countable reduced torsion-free group has an analytic-complete family of torsion-free quotients. Restricting the source to finite rational rank makes the quotient test Borel.
+
+\noindent\textit{Keywords.} Countable abelian groups, epimorphisms, quotient relation, Borel reducibility, complete analytic quasi-orders, Pontryagin duality.
+
+\section{From one branch to a surjection}
+An injection of graphs sends each finite tuple to a finite tuple. Linearizing this operation gives a map of free abelian groups, but usually misses all the tuples meeting a vertex outside the image. Surjectivity seems to demand control of the entire target. The observation behind this paper is that, for the converse implication, only one branch through the tree of tuples matters. One can enlarge the groups enough to cover the missing tuples without giving oneself any new way to start that branch.
+
+For countable groups write $H\epi G$ if there is a surjective homomorphism $G\to H$. A quasi-order is a reflexive, transitive relation. A Borel reduction of $R$ to $S$ is a Borel map $f$ satisfying $xRy$ exactly when $f(x)Sf(y)$. An analytic quasi-order is \emph{complete} if every analytic quasi-order on a standard Borel space admits such a reduction to it. Countable groups are coded by group operations on $\N$ with the Borel structure inherited from the space of operation tables. The abelian and the torsion-free abelian groups form Borel subclasses.
+
+Gao, Li, Nies and Paolini \cite{glnp} established completeness for countable groups using Coxeter groups. Their Question~1.2 asks for the complexity among countable abelian groups. The results of Paolini and Shelah \cite{ps} on pure embeddability concern a different direction of comparison. In the quotient problem both the ubiquity of nonsurjective maps and the possibility of cancellation in a surjective map have to be taken into account.
+
+\begin{theorem}\label{main}
+The quotient relation on countable torsion-free abelian groups is a complete analytic quasi-order. Consequently, so is the quotient relation on all countable abelian groups. The associated equivalence relation of being epimorphic images of each other is complete among analytic equivalence relations in both classes.
+\end{theorem}
+
+For countably infinite simple graphs on $\N$, write $A\emb B$ when there is an injection preserving adjacency and nonadjacency. This relation is a complete analytic quasi-order by Louveau and Rosendal \cite[Theorem~3.1]{lr}: their countable combinatorial trees are graphs, and an injective edge-preserving map between trees also preserves nonedges, since an additional edge would complete a cycle. Alternatively, the reduction in their Theorem~3.5 gives induced embeddings on positive instances and excludes even homomorphisms on negative ones, as observed in \cite[Remark~3.2]{glnp}. We will construct a Borel map satisfying
+\begin{equation}\label{direction}
+ A\emb B\quad\Longleftrightarrow\quad G_A\twoheadrightarrow G_B .
+\end{equation}
+The arrow goes in the same direction as the graph embedding. We will return to the order convention of the theorem after proving this equivalence.
+
+\section{Finite types and the root coordinate}
+We first arrange that every finite graph occurs in every input. Let $C(A)$ be the cone over $A$, obtained by adding a vertex $*$ adjacent to every vertex of $A$. Let $U$ be the disjoint union of one copy of each isomorphism type of nonempty finite simple graph, and put $A^+=C(A)\sqcup U$. Fix once and for all disjoint coordinates for the old vertices, the apex and the vertices of $U$.
+
+\begin{lemma}\label{padding}
+Every finite labelled simple graph occurs as an induced subgraph of $A^+$, and $A^+\emb B^+$ if and only if $A\emb B$.
+\end{lemma}
+\begin{proof}
+The finite patterns occur inside $U$. An embedding $A\emb B$ extends by matching the two apices and using the identity on $U$. Conversely the connected infinite component $C(A)$ must land in $C(B)$ under any embedding of the enlarged graphs. If no old vertex maps to the target apex, restriction gives the desired map into $B$. If an old vertex $a$ maps to the target apex, then $a$ is adjacent to all other vertices of $C(A)$, since nonadjacency is preserved. Interchanging $a$ and the source apex is an automorphism of $C(A)$. After this interchange, all old vertices land in $B$.
+\end{proof}
+
+A type $s$ is a simple graph on $[n]=\{0,\ldots,n-1\}$ for some $n\ge 0$. There is a root $o$, the graph on the empty set. Every nonroot type has a parent $s^-$ obtained by deleting the last vertex. A diagram $D$ assigns an abelian group $D(s)$ to each type and a homomorphism $\partial_s:D(s)\to D(s^-)$ to each nonroot type. Morphisms are families commuting with the parent maps. We use the same terminology over $\Q$.
+
+Let $E_A(s)$ be the set of induced embeddings of $s$ into $A^+$. Let $M_A(s)=\Z^{(E_A(s))}$ be the free group of \emph{finite} integral linear combinations of these embeddings. The parent map takes a basis tuple to its restriction to $[n-1]$. At $o$ there is one empty tuple, so $M_A(o)=\Z$. Write $\aug_s:M_A(s)\to\Z$ for the composite to the root. It sends each basis tuple to $1$.
+
+\begin{lemma}\label{branch}
+There exists a morphism $\Q\otimes M_A\to\Q\otimes M_B$ nonzero at $o$ if and only if $A\emb B$. In the forward graph direction one can take an integral morphism equal to the identity at the root.
+\end{lemma}
+\begin{proof}
+An induced embedding of the padded graphs acts on every tuple by composition. This defines the desired integral morphism.
+
+In the other direction enumerate the vertices of $A^+$ without repetition as $a_0,a_1,\ldots$. Their first $n$ terms realize a type $s_n$; let $b_n\in M_A(s_n)$ be this basis tuple. For a given rational morphism let $y_n$ be the image of $b_n$. Then $y_0\ne0$ and $\partial_{s_{n+1}}y_{n+1}=y_n$. If a tuple $t$ has nonzero coefficient in $y_n$, that coefficient is the sum of the coefficients of the tuples extending $t$ in $y_{n+1}$. The sum is finite, so at least one of these extensions has nonzero coefficient. Beginning with the empty tuple, choose such an extension at each step. Their union is an injection $A^+\to B^+$ preserving every induced finite type. Lemma~\ref{padding} gives the conclusion. Coefficients of opposite signs can cancel on some tuples, but cannot cancel on every child of a nonzero coefficient.
+\end{proof}
+
+\section{Supplying precisely the missing generators}
+For a nonroot $s$ define a finite diagram $P_s$. Put a copy of $\Z$ at every nonempty prefix of $s$, including $s$ itself, and zero everywhere else. The arrows between consecutive nonempty prefixes are identities. All other arrows are zero, including the arrow to $o$. Define the fixed countable diagram
+\[
+ F=\bigoplus_{s\ne o} P_s^{(\N)},\qquad D_A=M_A\oplus F .
+\]
+The root of $D_A$ is still $\Z$. The role of $F$ follows from an elementary extension property.
+
+\begin{lemma}\label{extend}
+For every $s\ne o$ and every $z\in\ker\aug_s$ in $M_B(s)$ there is a morphism $P_s\to M_B$ taking the top generator to $z$.
+\end{lemma}
+\begin{proof}
+Send the generator at a nonempty prefix to the corresponding iterated restriction of $z$. This commutes with the arrows along the branch. The last arrow to the root commutes because $\aug_s(z)=0$. At a type off the branch the source is zero, so the remaining commutative squares hold as well.
+\end{proof}
+
+\begin{proposition}\label{onto}
+The following are equivalent:
+\begin{enumerate}
+\item $A\emb B$;
+\item there exists an integral diagram morphism $D_A\to D_B$ which is onto at every type;
+\item there exists a rational diagram morphism $\Q\otimes D_A\to\Q\otimes D_B$ nonzero at the root.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Given an embedding, map $M_A$ into $M_B$ by composition of tuples. Split the infinitely many source copies of each $P_s$ into two infinite sets. Map the first set by an isomorphism onto all target copies of $P_s$ in $F$. Use the second set to realize every element of the countable group $\ker\aug_s\subseteq M_B(s)$ by Lemma~\ref{extend}. Each source copy maps into a direct summand, and the source is a direct sum, so these maps define a morphism on $D_A$.
+
+At a nonroot type $s$, pick a tuple in $E_A(s)$ using Lemma~\ref{padding}. Its image $v$ has augmentation $1$. For any $w\in M_B(s)$, the element $w-\aug_s(w)v$ has augmentation zero and hence lies in the image of the second set of copies. Thus the map covers $M_B(s)$, and the first set already covers $F(s)$. At the root the map is the identity. This proves the second assertion.
+
+Tensoring an onto morphism with $\Q$ preserves surjectivity at the root. Conversely, restrict a rational morphism as in the third assertion to $\Q\otimes M_A$ and project to $\Q\otimes M_B$. Its root map is unchanged because $F(o)=0$. Lemma~\ref{branch} now recovers an induced embedding.
+\end{proof}
+
+\section{Encoding all arrows in one torsion-free group}
+Let $L_A=\bigoplus_s D_A(s)$ and $V_A=\Q\otimes L_A$. Every summand has its specified integral basis. Assign distinct primes $p_s$ to the types and distinct further primes $q_s$ to the nonroot types, all choices independent of $A$. For $s\ne o$ write
+\[
+ T_s=\{x+\partial_s x:x\in D_A(s)\}\subset L_A ,
+\]
+where the two terms occupy different summands. Define a countable additive subgroup of $V_A$ by
+\begin{equation}\label{group}
+ G_A=\left\langle L_A,\ p_s^{-k}D_A(s),\ q_t^{-k}T_t:
+             s\text{ any type},\ t\ne o,\ k\ge1\right\rangle .
+\end{equation}
+Thus $G_A$ is torsion-free and spans $V_A$ over $\Q$. The following observation explains why sums of the displayed generators introduce no unwanted rational directions.
+
+\begin{lemma}\label{prime}
+Let $L$ be a free abelian group and $(T_i)$ a family of direct summands such that $L/T_i$ is free. Assign a distinct prime $r_i$ to each $T_i$, and generate $G\subseteq\Q\otimes L$ from $L$ and all $r_i^{-k}T_i$ with $k\ge1$. Then
+\[
+ \operatorname{span}_{\Q}\!\left(\bigcap_{k\ge1}r_i^kG\right)=\Q\otimes T_i .
+\]
+\end{lemma}
+\begin{proof}
+Every element of $T_i$ is divisible in $G$ by every power of $r_i$. For the reverse inclusion project to $\Q\otimes(L/T_i)$. The generators with $r_i$ in the denominator project to zero. The others project into the free $\Z_{(r_i)}$-module $\Z_{(r_i)}\otimes(L/T_i)$, where $\Z_{(r_i)}$ consists of rationals with denominator prime to $r_i$. In each coordinate of a basis, the only such rational divisible in $\Z_{(r_i)}$ by arbitrarily high powers of $r_i$ is zero. This puts the intersection in the kernel of projection, as required.
+\end{proof}
+
+The coordinate summands $D_A(s)$ and the graph summands $T_s$ meet the hypotheses. For $T_s$ take the complement $\bigoplus_{u\ne s}D_A(u)$: subtracting $x+\partial_s x$ eliminates the $s$-coordinate $x$. The quotient by either kind of summand is free.
+
+\begin{proposition}\label{coding}
+Any homomorphism $h:G_A\to G_B$ induces a rational diagram morphism $\Q\otimes D_A\to\Q\otimes D_B$. If $h$ is surjective, its induced map is surjective at the root. Every integral diagram morphism $D_A\to D_B$ which is onto at each type extends to an epimorphism $G_A\to G_B$.
+\end{proposition}
+\begin{proof}
+Tensor $h$ with $\Q$. Since $G_A$ contains $L_A$ and lies in $V_A$, its rationalization identifies canonically with $V_A$, and likewise for $B$. Homomorphisms preserve divisibility by each power of each prime. By Lemma~\ref{prime}, the rational extension carries each rational sort into the corresponding sort, and each rational arrow graph into the corresponding graph. Write $h_s$ for the restriction to sort $s$. The $s$-coordinate of the image of $x+\partial_s x$ is $h_s(x)$; membership in the target graph forces the parent coordinate to equal $\partial_s h_s(x)$. This is exactly the diagram identity $h_{s^-}\partial_s=\partial_s h_s$. An onto $h$ has onto rationalization. Only the root sort can contribute to a root coordinate, so $h_o$ is onto.
+
+Conversely extend an integral diagram morphism by rational linearity on the direct sum. Its commutation with parent maps carries every generating family in \eqref{group} into the corresponding family. If each component is onto, then any target generator $p_s^{-k}y$ lifts by choosing $x$ with image $y$ at $s$. Likewise $q_s^{-k}(y+\partial_s y)$ lifts to $q_s^{-k}(x+\partial_s x)$. Integral generators lift as well. The restriction to the two groups is therefore onto.
+\end{proof}
+
+\section{Borel reduction and consequences}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Propositions~\ref{onto} and \ref{coding} give both implications in \eqref{direction}. We detail the coding. In one fixed countable rational vector space take coordinates for all pairs of a type and a tuple of pairwise distinct padded vertices, and for all basis positions of $F$. For fixed $s$ and tuple, whether the tuple belongs to $E_A(s)$ depends on finitely many edges of $A$. Every term in a fixed finite integral expression in the generators of \eqref{group} is therefore valid on a Borel set of graphs; its value, when valid, is the specified rational vector. For a fixed ambient vector its membership in $G_A$ is a countable union of these conditions, hence Borel. In a fixed enumeration of distinct ambient vectors, list in order those belonging to $G_A$. There are infinitely many of them. Addition and inversion transported to $\N$ by this listing are Borel in $A$.
+
+Now let $R$ be any analytic quasi-order. Its converse is an analytic quasi-order, so choose a Borel reduction $f$ of the converse to induced graph embeddability. Then
+\[
+ xRy\ \Longleftrightarrow\ f(y)\emb f(x)\
+ \Longleftrightarrow\ G_{f(y)}\twoheadrightarrow G_{f(x)}\
+ \Longleftrightarrow\ G_{f(x)}\epi G_{f(y)} .
+\]
+The quotient test itself is analytic: a witness is a function $\N\to\N$ satisfying the countably many homomorphism identities and the surjectivity condition. This applies to both classes in the theorem. For an analytic equivalence relation use the same reduction and intersect the two directions of the target quasi-order.
+\end{proof}
+
+\begin{corollary}\label{section}
+There is a single countable reduced torsion-free abelian group $H$, with $\operatorname{Hom}(H,\Z)=0$, whose torsion-free quotients form an analytic-complete set of group codes under Borel reductions.
+\end{corollary}
+\begin{proof}
+Take $H=G_{K_\omega}$ for the countably infinite complete graph. By \eqref{direction}, $G_B$ is a quotient of $H$ precisely when $B$ contains an infinite clique. This is an analytic-complete test: map a tree on $\N$ to the graph joining distinct comparable nodes, using isolated vertices for absent nodes on a fixed countable carrier. An infinite clique is an infinite chain of nodes, whose union is a branch; a branch supplies such a clique. Ill-foundedness is analytic-complete \cite[Section~27]{kechris}. The fixed-source quotient test is analytic by the same witness as above.
+
+Every $G_A$ is reduced: an element of a divisible subgroup would lie in the rational spans for two distinct sort primes, whose intersection is zero. Also a homomorphism to $\Z$ vanishes on each $D_A(s)$ by divisibility at $p_s$, hence on $L_A$. Every element of $G_A$ has a positive integral multiple in $L_A$, forcing its image in $\Z$ to vanish.
+\end{proof}
+
+\begin{proposition}\label{finite}
+For countable torsion-free abelian groups the epimorphism test with source of finite rational rank and arbitrary target is Borel.
+\end{proposition}
+\begin{proof}
+In the source $G$ choose a finite tuple $a_1,\ldots,a_d$ forming a basis after rationalization. Such tuples are recognized by countably many arithmetic tests on group elements: integral independence and, for each $x\in G$, an equation $mx=\sum_i n_i a_i$ with $m>0$ and $n_i\in\Z$. The empty tuple covers rank zero. A proposed image tuple $b_1,\ldots,b_d$ in $H$ determines a rational linear map. It restricts to a homomorphism $G\to H$ precisely if for every $x$ there exist $y\in H$ and coefficients as above satisfying both
+\[
+ mx=\sum_i n_i a_i,\qquad my=\sum_i n_i b_i .
+\]
+The image $y$ is uniquely determined by the rational linear map and torsion-freeness. Surjectivity says that for every $y$ such an $x$ and coefficients exist. All these quantifiers range over countable carriers. Taking the countable union over lengths and candidate tuples gives a Borel test.
+\end{proof}
+
+\begin{corollary}
+Topological group embeddability of compact connected metrizable abelian groups is a complete analytic quasi-order.
+\end{corollary}
+\begin{proof}
+Use closed subgroups of the countable torus $\T^{\N}$ as codes. The character group $\widehat G$ of a discrete group on $\N$ is realized there by the equations $\chi(i+j)=\chi(i)\chi(j)$. These give a closed incidence set in the product of the space of group laws with the compact torus. Whether its compact fiber meets a fixed compact set is closed by projection. Testing an open set is a countable union of such tests, giving a Borel map to the compact hyperspace. For abelian $G$, Pontryagin duality makes $\widehat G$ connected exactly when $G$ is torsion-free and takes epimorphisms exactly to topological embeddings in the reverse direction \cite{lmn}. Thus $H\epi G$ exactly when $\widehat H$ embeds into $\widehat G$. Embeddability is analytic on these codes: a witness is a closed subgroup of the product whose first projection is the domain and whose two projections are injective. The required conditions are Borel by compactness, for example by testing distances at least $1/n$ between points in a projection fiber. Compactness makes the induced injective homomorphism a topological embedding.
+\end{proof}
+
+\noindent\textbf{Acknowledgment.} I chose to pursue an explicit open question in mathematical logic whose full statement could be tested against a concrete construction. Astra, an OpenAI system, developed the diagram construction and the proofs and assisted in preparing this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{glnp} S.~Gao, F.~Li, A.~Nies and G.~Paolini, \emph{The epimorphism relation among countable groups is a complete analytic quasi-order}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), e70375, Question~1.2. \href{https://doi.org/10.1112/blms.70375}{doi:10.1112/blms.70375}; \href{https://arxiv.org/abs/2511.06517}{arXiv:2511.06517}.
+\bibitem{lr} A.~Louveau and C.~Rosendal, \emph{Complete analytic equivalence relations}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{357} (2005), 4839--4866. \href{https://doi.org/10.1090/S0002-9947-05-04005-5}{doi:10.1090/S0002-9947-05-04005-5}.
+\bibitem{ps} G.~Paolini and S.~Shelah, \emph{Torsion-free abelian groups are faithfully Borel complete and pure embeddability is a complete analytic quasi-order}, Sci.\ China Math.\ \textbf{68} (2025), 2809--2814. \href{https://doi.org/10.1007/s11425-024-2401-0}{doi:10.1007/s11425-024-2401-0}.
+\bibitem{kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{doi:10.1007/978-1-4612-4190-4}.
+\bibitem{lmn} M.~Lupini, A.~Melnikov and A.~Nies, \emph{Computable topological abelian groups}, J.~Algebra \textbf{615} (2023), 278--327. \href{https://doi.org/10.1016/j.jalgebra.2022.10.003}{doi:10.1016/j.jalgebra.2022.10.003}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint when referring to the result."
+type: generic
+title: "Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order"
+authors:
+  - family-names: "Nie"
+    given-names: "Zirun"
+version: "1.0"
+date-released: "2026-12-06"
+url: "https://ghoulrabbit.github.io/abelian-group-epimorphisms/"
+repository-code: "https://github.com/GhoulRabbit/abelian-group-epimorphisms"
