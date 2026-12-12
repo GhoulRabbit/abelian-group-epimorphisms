@@ -1,6 +1,6 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
 \setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
@@ -14,163 +14,321 @@
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
-We give an affirmative answer to Question~1.2 of Gao, Li, Nies and Paolini. The quotient relation on countable abelian groups is a complete analytic quasi-order, already on torsion-free groups. We associate a group $G_A$ to a countable graph $A$ so that $G_A$ maps onto $G_B$ exactly when $A$ embeds as an induced subgraph of $B$. The construction linearizes the tree of finite tuples. A map nonzero at the root preserves an infinite branch, while a fixed family of diagrams vanishing at the root supplies all the generators needed for surjectivity. Distinct primes encode the diagram in one abelian group. A single countable reduced torsion-free group has an analytic-complete family of torsion-free quotients. Restricting the source to finite rational rank makes the quotient test Borel.
+We answer Question~1.2 of Gao, Li, Nies and Paolini. The quotient relation on countable abelian groups is a complete analytic quasi-order. The same holds on homogeneous torsion-free groups of any prescribed type except the divisible type. We construct a continuous family in which an epimorphism, a monomorphism and a pure monomorphism in the same direction give equivalent tests. All positive instances admit one fixed isomorphism type of kernel, a direct sum of finite-rank groups. We can also fix the source and realize the problem of finding a branch through any tree on the naturals as the problem of finding an epimorphism. In that family every epimorphism fails to split. The construction encodes two operators at one prime. A Lean formalization includes the fixed-kernel theorem and the prescribed-type reduction.
 
-\noindent\textit{Keywords.} Countable abelian groups, epimorphisms, quotient relation, Borel reducibility, complete analytic quasi-orders, Pontryagin duality.
+\section{How much can a quotient forget?}
 
-\section{From one branch to a surjection}
-An injection of graphs sends each finite tuple to a finite tuple. Linearizing this operation gives a map of free abelian groups, but usually misses all the tuples meeting a vertex outside the image. Surjectivity seems to demand control of the entire target. The observation behind this paper is that, for the converse implication, only one branch through the tree of tuples matters. One can enlarge the groups enough to cover the missing tuples without giving oneself any new way to start that branch.
+Suppose that a single countable abelian group $D$ and a single subgroup isomorphism type $K$ have been chosen in advance. Given a countable group $E$, can one obtain $E$ by factoring $D$ by a copy of $K$? Even when all three groups are homogeneous torsion-free groups of the same type, this question can encode the existence of an infinite branch through an arbitrary tree.
 
-For countable groups write $H\epi G$ if there is a surjective homomorphism $G\to H$. A quasi-order is a reflexive, transitive relation. A Borel reduction of $R$ to $S$ is a Borel map $f$ satisfying $xRy$ exactly when $f(x)Sf(y)$. An analytic quasi-order is \emph{complete} if every analytic quasi-order on a standard Borel space admits such a reduction to it. Countable groups are coded by group operations on $\N$ with the Borel structure inherited from the space of operation tables. The abelian and the torsion-free abelian groups form Borel subclasses.
+We write $E\epi D$ when $D$ maps onto $E$. We use the space of countably infinite group laws on $\N=\{0,1,\ldots\}$, with the Borel structure of the operation tables. A second convenient space consists of the subgroups of a fixed countable group $L$, coded by their characteristic functions in $2^L$. A quasi-order is \emph{complete analytic} if it is analytic and every analytic quasi-order on a standard Borel space reduces to it by a Borel map preserving and reflecting the relation.
 
-Gao, Li, Nies and Paolini \cite{glnp} established completeness for countable groups using Coxeter groups. Their Question~1.2 asks for the complexity among countable abelian groups. The results of Paolini and Shelah \cite{ps} on pure embeddability concern a different direction of comparison. In the quotient problem both the ubiquity of nonsurjective maps and the possibility of cancellation in a surjective map have to be taken into account.
+Gao, Li, Nies and Paolini proved completeness of the quotient relation for countable groups by a construction with Coxeter groups. Their Question~1.2 asks whether completeness persists for abelian groups \cite{glnp}. Paolini and Shelah proved completeness of pure embeddability among countable models of the theory of $\Z^{(\N)}$ \cite{ps}. A pure embedding of abelian groups is an injective homomorphism $j$ for which $j(x)\in mE$ implies $x\in mD$ for each $x\in D$ and each positive integer $m$. Our construction deals with injectivity and surjectivity together. The same ordered pair will admit both kinds of maps, generally with different witnesses.
+
+For a nonzero element $z$ of a torsion-free abelian group $D$, let
+\[
+ h_q(z)=\sup\{n\in\N:z\in q^nD\}
+\]
+at each prime $q$. Two sequences of heights have the same \emph{type} if their infinite entries coincide and their finite entries differ at only finitely many primes. The group is \emph{homogeneous of type $\tau$} if every nonzero element has type $\tau$. Call a type \emph{proper} if at least one entry is finite. We also use $\tau$ for a chosen representative. The class for a fixed type is Borel, since divisibility by $q^n$ is a countable search and agreement off a finite set is a countable union of countable intersections.
 
 \begin{theorem}\label{main}
-The quotient relation on countable torsion-free abelian groups is a complete analytic quasi-order. Consequently, so is the quotient relation on all countable abelian groups. The associated equivalence relation of being epimorphic images of each other is complete among analytic equivalence relations in both classes.
+The quotient relation on countable homogeneous torsion-free abelian groups of fixed type $\tau$ is complete analytic for every proper $\tau$. For the remaining type it is Borel. In particular, the quotient relation is complete analytic on countable torsion-free abelian groups and on countable abelian groups. In each complete case, being quotients of one another is complete among analytic equivalence relations.
 \end{theorem}
 
-For countably infinite simple graphs on $\N$, write $A\emb B$ when there is an injection preserving adjacency and nonadjacency. This relation is a complete analytic quasi-order by Louveau and Rosendal \cite[Theorem~3.1]{lr}: their countable combinatorial trees are graphs, and an injective edge-preserving map between trees also preserves nonedges, since an additional edge would complete a cycle. Alternatively, the reduction in their Theorem~3.5 gives induced embeddings on positive instances and excludes even homomorphisms on negative ones, as observed in \cite[Remark~3.2]{glnp}. We will construct a Borel map satisfying
-\begin{equation}\label{direction}
- A\emb B\quad\Longleftrightarrow\quad G_A\twoheadrightarrow G_B .
-\end{equation}
-The arrow goes in the same direction as the graph embedding. We will return to the order convention of the theorem after proving this equivalence.
+Here is the construction behind this dichotomy. For graphs on $\N$ let $A\emb B$ mean that an injection from $A$ to $B$ preserves edges and nonedges. The construction also works for arbitrary binary relations, including loops.
 
-\section{Finite types and the root coordinate}
-We first arrange that every finite graph occurs in every input. Let $C(A)$ be the cone over $A$, obtained by adding a vertex $*$ adjacent to every vertex of $A$. Let $U$ be the disjoint union of one copy of each isomorphism type of nonempty finite simple graph, and put $A^+=C(A)\sqcup U$. Fix once and for all disjoint coordinates for the old vertices, the apex and the vertices of $U$.
-
-\begin{lemma}\label{padding}
-Every finite labelled simple graph occurs as an induced subgraph of $A^+$, and $A^+\emb B^+$ if and only if $A\emb B$.
-\end{lemma}
-\begin{proof}
-The finite patterns occur inside $U$. An embedding $A\emb B$ extends by matching the two apices and using the identity on $U$. Conversely the connected infinite component $C(A)$ must land in $C(B)$ under any embedding of the enlarged graphs. If no old vertex maps to the target apex, restriction gives the desired map into $B$. If an old vertex $a$ maps to the target apex, then $a$ is adjacent to all other vertices of $C(A)$, since nonadjacency is preserved. Interchanging $a$ and the source apex is an automorphism of $C(A)$. After this interchange, all old vertices land in $B$.
-\end{proof}
-
-A type $s$ is a simple graph on $[n]=\{0,\ldots,n-1\}$ for some $n\ge 0$. There is a root $o$, the graph on the empty set. Every nonroot type has a parent $s^-$ obtained by deleting the last vertex. A diagram $D$ assigns an abelian group $D(s)$ to each type and a homomorphism $\partial_s:D(s)\to D(s^-)$ to each nonroot type. Morphisms are families commuting with the parent maps. We use the same terminology over $\Q$.
-
-Let $E_A(s)$ be the set of induced embeddings of $s$ into $A^+$. Let $M_A(s)=\Z^{(E_A(s))}$ be the free group of \emph{finite} integral linear combinations of these embeddings. The parent map takes a basis tuple to its restriction to $[n-1]$. At $o$ there is one empty tuple, so $M_A(o)=\Z$. Write $\aug_s:M_A(s)\to\Z$ for the composite to the root. It sends each basis tuple to $1$.
-
-\begin{lemma}\label{branch}
-There exists a morphism $\Q\otimes M_A\to\Q\otimes M_B$ nonzero at $o$ if and only if $A\emb B$. In the forward graph direction one can take an integral morphism equal to the identity at the root.
-\end{lemma}
-\begin{proof}
-An induced embedding of the padded graphs acts on every tuple by composition. This defines the desired integral morphism.
-
-In the other direction enumerate the vertices of $A^+$ without repetition as $a_0,a_1,\ldots$. Their first $n$ terms realize a type $s_n$; let $b_n\in M_A(s_n)$ be this basis tuple. For a given rational morphism let $y_n$ be the image of $b_n$. Then $y_0\ne0$ and $\partial_{s_{n+1}}y_{n+1}=y_n$. If a tuple $t$ has nonzero coefficient in $y_n$, that coefficient is the sum of the coefficients of the tuples extending $t$ in $y_{n+1}$. The sum is finite, so at least one of these extensions has nonzero coefficient. Beginning with the empty tuple, choose such an extension at each step. Their union is an injection $A^+\to B^+$ preserving every induced finite type. Lemma~\ref{padding} gives the conclusion. Coefficients of opposite signs can cancel on some tuples, but cannot cancel on every child of a nonzero coefficient.
-\end{proof}
-
-\section{Supplying precisely the missing generators}
-For a nonroot $s$ define a finite diagram $P_s$. Put a copy of $\Z$ at every nonempty prefix of $s$, including $s$ itself, and zero everywhere else. The arrows between consecutive nonempty prefixes are identities. All other arrows are zero, including the arrow to $o$. Define the fixed countable diagram
-\[
- F=\bigoplus_{s\ne o} P_s^{(\N)},\qquad D_A=M_A\oplus F .
-\]
-The root of $D_A$ is still $\Z$. The role of $F$ follows from an elementary extension property.
-
-\begin{lemma}\label{extend}
-For every $s\ne o$ and every $z\in\ker\aug_s$ in $M_B(s)$ there is a morphism $P_s\to M_B$ taking the top generator to $z$.
-\end{lemma}
-\begin{proof}
-Send the generator at a nonempty prefix to the corresponding iterated restriction of $z$. This commutes with the arrows along the branch. The last arrow to the root commutes because $\aug_s(z)=0$. At a type off the branch the source is zero, so the remaining commutative squares hold as well.
-\end{proof}
-
-\begin{proposition}\label{onto}
-The following are equivalent:
+\begin{theorem}\label{strong}
+Fix a proper type $\tau$ and a prime $p$ of finite height in $\tau$. There are a countable rational vector space $L$, a group $K_\tau$, and a continuous injection $A\mapsto G_A$ into the subgroups of $L$ with the following properties.
 \begin{enumerate}
-\item $A\emb B$;
-\item there exists an integral diagram morphism $D_A\to D_B$ which is onto at every type;
-\item there exists a rational diagram morphism $\Q\otimes D_A\to\Q\otimes D_B$ nonzero at the root.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-Given an embedding, map $M_A$ into $M_B$ by composition of tuples. Split the infinitely many source copies of each $P_s$ into two infinite sets. Map the first set by an isomorphism onto all target copies of $P_s$ in $F$. Use the second set to realize every element of the countable group $\ker\aug_s\subseteq M_B(s)$ by Lemma~\ref{extend}. Each source copy maps into a direct summand, and the source is a direct sum, so these maps define a morphism on $D_A$.
-
-At a nonroot type $s$, pick a tuple in $E_A(s)$ using Lemma~\ref{padding}. Its image $v$ has augmentation $1$. For any $w\in M_B(s)$, the element $w-\aug_s(w)v$ has augmentation zero and hence lies in the image of the second set of copies. Thus the map covers $M_B(s)$, and the first set already covers $F(s)$. At the root the map is the identity. This proves the second assertion.
-
-Tensoring an onto morphism with $\Q$ preserves surjectivity at the root. Conversely, restrict a rational morphism as in the third assertion to $\Q\otimes M_A$ and project to $\Q\otimes M_B$. Its root map is unchanged because $F(o)=0$. Lemma~\ref{branch} now recovers an induced embedding.
-\end{proof}
-
-\section{Encoding all arrows in one torsion-free group}
-Let $L_A=\bigoplus_s D_A(s)$ and $V_A=\Q\otimes L_A$. Every summand has its specified integral basis. Assign distinct primes $p_s$ to the types and distinct further primes $q_s$ to the nonroot types, all choices independent of $A$. For $s\ne o$ write
+\item The $G_A$ and $K_\tau$ are countably infinite, torsion-free and homogeneous of type $\tau$. Each group $G$ on this list satisfies $\bigcap_n p^nG=0$. The group $K_\tau$ is a direct sum of finite-rank groups.
+\item For each ordered pair $(A,B)$ the following five conditions are equivalent.
 \[
- T_s=\{x+\partial_s x:x\in D_A(s)\}\subset L_A ,
+\begin{aligned}
+ & A\emb B,\\
+ & G_A\text{ admits a pure embedding into }G_B,\\
+ & G_A\text{ admits an injective homomorphism into }G_B,\\
+ & G_A\text{ admits a surjective homomorphism onto }G_B,\\
+ & 0\longrightarrow K_\tau\longrightarrow G_A\longrightarrow G_B
+        \longrightarrow 0\quad\text{is exact for suitable maps.}
+\end{aligned}
 \]
-where the two terms occupy different summands. Define a countable additive subgroup of $V_A$ by
-\begin{equation}\label{group}
- G_A=\left\langle L_A,\ p_s^{-k}D_A(s),\ q_t^{-k}T_t:
-             s\text{ any type},\ t\ne o,\ k\ge1\right\rangle .
-\end{equation}
-Thus $G_A$ is torsion-free and spans $V_A$ over $\Q$. The following observation explains why sums of the displayed generators introduce no unwanted rational directions.
+\item Inclusion $G_A\subseteq G_B$ in the given ambient space forces $A=B$. For the type of $\Z$, all $G_A$ lie in a single copy of $\Z[1/p]^{(\N)}$.
+\end{enumerate}
+\end{theorem}
 
-\begin{lemma}\label{prime}
-Let $L$ be a free abelian group and $(T_i)$ a family of direct summands such that $L/T_i$ is free. Assign a distinct prime $r_i$ to each $T_i$, and generate $G\subseteq\Q\otimes L$ from $L$ and all $r_i^{-k}T_i$ with $k\ge1$. Then
+In particular, the fixed-kernel test agrees with a complete analytic quasi-order on a compact family of subgroups. We make no transitivity assertion about the fixed-kernel test on arbitrary groups. The restriction to one family matters.
+
+The proof has two independent parts. An algebraic construction forces every homomorphism to commute with a colour operator and a parent operator. The second part arranges that an embedding on infinite branches extends to a surjection on all vertices. To make the kernel independent of the embedding, we replace one generator at a time along finite chains. A strictly decreasing integer controls the inverse change of coordinates.
+
+\section{Two operators at one prime}
+
+Let $V$ be countable and write $\Q^{(V)}$ for the finitely supported vectors, with unit vectors $e_v$. A frame consists of a colour $c(v)\in\N$ and a parent $\pi(v)\in V$ for each $v$. We use the same letter for a frame and its underlying set when the maps are specified. The operators are
 \[
- \operatorname{span}_{\Q}\!\left(\bigcap_{k\ge1}r_i^kG\right)=\Q\otimes T_i .
+ C e_v=c(v)e_v,\qquad P e_v=e_{\pi(v)} .
+\]
+Thus $(Py)_w$ is the sum of the coordinates of $y$ at the children of $w$. Infinite fibres pose no summability condition.
+
+Write $v_q$ for the usual additive valuation with $v_q(q)=1$ and $v_q(0)=\infty$. Put
+\[
+ S=\{q:\tau_q=\infty\},\qquad D_S=\Z[S^{-1}],\qquad
+ R=\{a\in\Q:v_q(a)\ge -\tau_q\ \text{for }q\notin S\cup\{p\}\}.
+\]
+Here $R$ is an additive group containing $\Z$ and closed under division by $p$. It is a $D_S$-module. Fix a transcendental $t\in\Z_p$ over $\Q$. Such an element exists since $\Z_p$ is uncountable. All frames use this same scalar. The use of transcendence to force homomorphisms is in the tradition of Corner's endomorphism-ring construction \cite{corner}. The particular separation of the two operators below uses three odd powers of one element.
+
+For $x,y\in\Q^{(V)}$ set
+\begin{equation}\label{formula}
+ \Phi_V(x,y)=x+t y+t^3 Cy+t^5 Py,\qquad
+ G(V)=\{(x,y)\in (R^{(V)})^2:\Phi_V(x,y)\in\Z_p^{(V)}\}.
+\end{equation}
+This is an additive group. It contains $b_v=(e_v,0)$ and $d_v=(0,e_v)$. The map $\Phi_V$ is injective, by reading the coefficients of $1$ and $t$ in each coordinate. The formula also defines $G(V)$ when some bottom vertices have $Pe_v=0$ in place of a parent. We will use this variant for the kernel.
+
+\begin{lemma}\label{heights}
+Every nonzero $z=(x,y)\in G(V)$ has type $\tau$. More precisely,
+\[
+\begin{aligned}
+ h_p(z)&=\min_w v_p(\Phi_V(z)_w),\\
+ h_q(z)&=\tau_q+\min_w\{v_q(x_w),v_q(y_w)\}
+                   &&(q\ne p,\ q\notin S),\\
+ h_q(z)&=\infty &&(q\in S).
+\end{aligned}
 \]
 \end{lemma}
 \begin{proof}
-Every element of $T_i$ is divisible in $G$ by every power of $r_i$. For the reverse inclusion project to $\Q\otimes(L/T_i)$. The generators with $r_i$ in the denominator project to zero. The others project into the free $\Z_{(r_i)}$-module $\Z_{(r_i)}\otimes(L/T_i)$, where $\Z_{(r_i)}$ consists of rationals with denominator prime to $r_i$. In each coordinate of a basis, the only such rational divisible in $\Z_{(r_i)}$ by arbitrarily high powers of $r_i$ is zero. This puts the intersection in the kernel of projection, as required.
+The only candidate for a $q^n$-division of $z$ is its coordinatewise division in the rational space. At $p$, the coefficient condition survives all divisions by $p$. Thus $p^n$ divides $z$ precisely when every signal coordinate lies in $p^n\Z_p$. Some coordinate is nonzero. At another prime $q$, division by $q$ preserves $p$-integrality and leaves every valuation condition away from $q$ unchanged. This proves the formula. The nonzero rational entries of $x,y$ together involve only finitely many primes in their numerators and denominators. At every other $q\ne p$ the prescribed height is exact.
 \end{proof}
 
-The coordinate summands $D_A(s)$ and the graph summands $T_s$ meet the hypotheses. For $T_s$ take the complement $\bigoplus_{u\ne s}D_A(u)$: subtracting $x+\partial_s x$ eliminates the $s$-coordinate $x$. The quotient by either kind of summand is free.
+For $\tau_q=0$ at all primes we have $R=\Z[1/p]$. Even at the opposite extreme, with $\tau_q=\infty$ for every $q\ne p$, so that $R=\Q$, the same single integrality test suffices.
 
-\begin{proposition}\label{coding}
-Any homomorphism $h:G_A\to G_B$ induces a rational diagram morphism $\Q\otimes D_A\to\Q\otimes D_B$. If $h$ is surjective, its induced map is surjective at the root. Every integral diagram morphism $D_A\to D_B$ which is onto at each type extends to an epimorphism $G_A\to G_B$.
+
+\begin{proposition}[Reading a homomorphism]\label{intertwine}
+For two frames $V,W$, every homomorphism $h:G(V)\to G(W)$ has the form
+\begin{equation}\label{inter}
+ h(x,y)=(Mx,My),\qquad C_W M=M C_V,\qquad P_W M=M P_V ,
+\end{equation}
+where the columns of $M$ are finitely supported vectors over $D_S$. Conversely every such matrix gives a homomorphism.
 \end{proposition}
 \begin{proof}
-Tensor $h$ with $\Q$. Since $G_A$ contains $L_A$ and lies in $V_A$, its rationalization identifies canonically with $V_A$, and likewise for $B$. Homomorphisms preserve divisibility by each power of each prime. By Lemma~\ref{prime}, the rational extension carries each rational sort into the corresponding sort, and each rational arrow graph into the corresponding graph. Write $h_s$ for the restriction to sort $s$. The $s$-coordinate of the image of $x+\partial_s x$ is $h_s(x)$; membership in the target graph forces the parent coordinate to equal $\partial_s h_s(x)$. This is exactly the diagram identity $h_{s^-}\partial_s=\partial_s h_s$. An onto $h$ has onto rationalization. Only the root sort can contribute to a root coordinate, so $h_o$ is onto.
-
-Conversely extend an integral diagram morphism by rational linearity on the direct sum. Its commutation with parent maps carries every generating family in \eqref{group} into the corresponding family. If each component is onto, then any target generator $p_s^{-k}y$ lifts by choosing $x$ with image $y$ at $s$. Likewise $q_s^{-k}(y+\partial_s y)$ lifts to $q_s^{-k}(x+\partial_s x)$. Integral generators lift as well. The restriction to the two groups is therefore onto.
-\end{proof}
-
-\section{Borel reduction and consequences}
-\begin{proof}[Proof of Theorem~\ref{main}]
-Propositions~\ref{onto} and \ref{coding} give both implications in \eqref{direction}. We detail the coding. In one fixed countable rational vector space take coordinates for all pairs of a type and a tuple of pairwise distinct padded vertices, and for all basis positions of $F$. For fixed $s$ and tuple, whether the tuple belongs to $E_A(s)$ depends on finitely many edges of $A$. Every term in a fixed finite integral expression in the generators of \eqref{group} is therefore valid on a Borel set of graphs; its value, when valid, is the specified rational vector. For a fixed ambient vector its membership in $G_A$ is a countable union of these conditions, hence Borel. In a fixed enumeration of distinct ambient vectors, list in order those belonging to $G_A$. There are infinitely many of them. Addition and inversion transported to $\N$ by this listing are Borel in $A$.
-
-Now let $R$ be any analytic quasi-order. Its converse is an analytic quasi-order, so choose a Borel reduction $f$ of the converse to induced graph embeddability. Then
+Fix $v\in V$. Put $\alpha=t+c(v)t^3$ and $\beta=t^5$. For each $n$ choose integers $a_n,b_n$ congruent to $\alpha,\beta$ modulo $p^n$, respectively. In the source,
 \[
- xRy\ \Longleftrightarrow\ f(y)\emb f(x)\
- \Longleftrightarrow\ G_{f(y)}\twoheadrightarrow G_{f(x)}\
- \Longleftrightarrow\ G_{f(x)}\epi G_{f(y)} .
+ d_v-a_n b_v-b_n b_{\pi(v)}\in p^nG(V),
 \]
-The quotient test itself is analytic: a witness is a function $\N\to\N$ satisfying the countably many homomorphism identities and the surjectivity condition. This applies to both classes in the theorem. For an analytic equivalence relation use the same reduction and intersect the two directions of the target quasi-order.
+by the first part of Lemma~\ref{heights}. Its image under $h$ is a $p^n$-multiple. Consequently the following identity holds in every target coordinate, since the two sides agree modulo $p^n$ for every $n$:
+\begin{equation}\label{signal}
+ \Phi_W(hd_v)= (t+c(v)t^3)\Phi_W(hb_v)+t^5\Phi_W(hb_{\pi(v)}).
+\end{equation}
+This proves the required compatibility directly from additivity.
+
+Write $h b_v=(a,b)$, $h d_v=(s,m)$ and $h b_{\pi(v)}=(a',b')$. Compare coefficients of $t$ in \eqref{signal}. More explicitly, the five comparisons needed, ordered by degree, are
+\[
+\begin{array}{c|ccccc}
+ \text{degree}&0&1&2&3&5\\ \hline
+ \text{left}&s&m&0&C_Wm&P_Wm\\
+ \text{right}&0&a&b&c(v)a&a'
+\end{array}
+\]
+because the product of two positive odd powers has even degree. Transcendence makes each comparison valid over $\Q$. Thus $b=s=0$ and $m=a$. Setting $M e_v=a$ gives the two operator identities. Every group element has a positive integer multiple in the integral span of the $b_v,d_v$, so torsion-freeness determines $h$ on the whole group.
+
+The entries of $M e_v$ are $p$-integral by $h b_v=(a,0)$. For $q\notin S\cup\{p\}$, the vector $q^{-\tau_q} b_v$ belongs to the source. Applying $h$ shows $v_q(a_w)\ge0$ for each $w$. This puts all entries in $D_S$. Conversely such entries preserve $R$ and $\Z_p$, and the operator identities give $\Phi_W(Mx,My)=M\Phi_V(x,y)$.
 \end{proof}
 
-\begin{corollary}\label{section}
-There is a single countable reduced torsion-free abelian group $H$, with $\operatorname{Hom}(H,\Z)=0$, whose torsion-free quotients form an analytic-complete set of group codes under Borel reductions.
+The coefficient comparison is also valid for frame columns with zero parent, on omitting the corresponding term. A related consequence will be useful for the fixed source. For any $h:G(V)\to\Z$, the same divisibility argument gives
+\[
+ h(d_v)=(t+c(v)t^3)h(b_v)+t^5 h(b_{\pi(v)})\quad\text{in }\Z_p .
+\]
+The coefficients of $1$ and $t$ give $h(d_v)=h(b_v)=0$. In particular every group constructed from a frame has zero integral dual.
+
+\begin{lemma}[Lifting a vertex map]\label{lift}
+Suppose $F:V\to W$ preserves colours and parents. Let $T e_v=e_{F(v)}$. Then $T$ induces $h_F:G(V)\to G(W)$ by acting on both coordinates. If $F$ is injective then $h_F$ is a pure embedding. If $F$ is onto then $h_F$ is onto.
+\end{lemma}
+\begin{proof}
+The intertwining identities are immediate on unit vectors. When $F$ is injective, the three vectors $Tx,Ty,T\Phi_V(x,y)$ have precisely the original entries, with zeros elsewhere. Thus $(Tx,Ty)$ belongs to $G(W)$ exactly when $(x,y)$ belongs to $G(V)$, even for rational inputs. Apply this equivalence to $(x/m,y/m)$ to obtain purity.
+
+Suppose $F$ is onto. Choose a set-theoretic section and write $J$ for its linear extension, so $TJ=1$. For $(x,y)\in G(W)$ start with $(Jx,Jy)$. The section can fail to preserve parents, and the resulting signal $z=\Phi_V(Jx,Jy)$ can have nonintegral entries. For each entry choose $c_i\in\Z[1/p]$ with $z_i-c_i\in\Z_p$, choosing zero off the support. Indeed, multiplying by a large power $p^n$ makes $z_i$ integral, and an integer representing $p^n z_i$ modulo $p^n$ divided by $p^n$ works. Then
+\[
+ (Jx-c,Jy)\in G(V),\qquad h_F(Jx-c,Jy)=(x-Tc,y).
+\]
+The residual vector $(Tc,0)$ lies in $G(W)$, being the difference of two group elements. Its signal is just $Tc$, so $(JTc,0)$ is an integral lift. Adding this vector gives the required preimage.
+\end{proof}
+
+\section{The infinite part of a frame}
+
+The real vertices for a graph $A$ are all finite tuples of natural numbers, including the empty tuple $o$. Repetitions are allowed. The parent of a tuple deletes its last entry, with $\pi(o)=o$. Use colour zero at $o$. At each nonempty tuple $(i_0,\ldots,i_{n-1})$ use a positive integer encoding the entire table
+\begin{equation}\label{tab}
+ \bigl((\mathbf{1}_{i_j=i_k},\,\mathbf{1}_{A(i_j,i_k)})\bigr)_{j,k<n}.
+\end{equation}
+The code is fixed and injective, and records the length. Storing tuples in reverse chronological order gives the convention in the formalization.
+
+Add countably many disjoint finite chains of each possible positive colour word $w=(w_0,\ldots,w_{d-1})$ of length $d\ge1$. List the vertices from tip to bottom, with colours in this order. Each has the next as parent, and the bottom has parent $o$. Call these the extra vertices. The \emph{age} on a chain starts at zero at the tip and increases by one toward the root. The \emph{depth} of any vertex is the number of steps to $o$. Every extra vertex has only finitely many descendants. The formalization allows arbitrary unused tape entries after the last colour, which gives the same countably infinite multiplicity of each word. Write $V_A$ for the resulting frame and $G_A=G(V_A)$. The vertex set is common to all inputs.
+
+\begin{lemma}\label{root}
+If a matrix satisfying \eqref{inter} has nonzero root coefficient $(Me_o)_o$, then $A\emb B$. Every injective or surjective homomorphism $G_A\to G_B$ has this property.
+\end{lemma}
+\begin{proof}
+Write $m_{v,w}=(Me_v)_w$. Commutation with the colour operator implies
+\[
+ m_{v,w}\ne0\ \Longrightarrow\ c_A(v)=c_B(w).
+\]
+In particular the only column contributing at the target root is the source root column, and that column is supported at the target root. Injectivity forbids killing $b_o$, while surjectivity requires hitting $b_o$.
+
+Let $v_n=(0,\ldots,n-1)$ with $v_0=o$, and take $w_0=o$. If $m_{v_n,w_n}\ne0$, then
+\[
+ 0\ne m_{v_n,w_n}=(P_B M e_{v_{n+1}})_{w_n}
+              =\sum_{\pi_B(w)=w_n}m_{v_{n+1},w}.
+\]
+This finite-support sum has a nonzero summand. Choose the first such $w$ in a fixed enumeration as $w_{n+1}$. No extra vertex can occur, since every subsequent step inside its chain would strictly decrease its age. After the root, all the $w_n$ have positive colour and hence are nonempty real tuples. They extend one another by one entry. Their union defines a function $f:\N\to\N$. At each stage equality of the two tables \eqref{tab} gives injectivity and preservation of the full binary relation on the first $n$ inputs. This proves $A\emb B$.
+\end{proof}
+
+\begin{lemma}\label{forward}
+An induced embedding $f:A\to B$ gives both an injective and a surjective map of frames $V_A\to V_B$.
+\end{lemma}
+\begin{proof}
+In both maps send real tuples entrywise by $f$. For the injection take the identity on all extra vertices. For the surjection, consider any nonroot target vertex $w$. Its path to the root, excluding the root, gives a positive colour word. Choose a distinct even-numbered source chain of that word for each such $w$, and map it onto this path, sending the tip to $w$. This includes target vertices on the extra chains. Each unused chain can be sent along any target chain of its word.
+
+For an explicit uniform choice, number the vertices by a fixed computable injection with decidable range. Use copies $2\,\mathrm{code}(w)$ and $2\,\mathrm{code}(w)+1$ for the matching word of $w$, designating the even copy for later use. A chain whose number fails the decoding or word test goes to copy zero of its word. The test is made once for the whole chain. Thus parents are respected at each step and at the bottom. Odd-numbered tips are left available as surplus preimages.
+\end{proof}
+
+These two lemmas and Lemma~\ref{lift} prove all but the fixed-kernel equivalence in Theorem~\ref{strong}. They also show why passing to linear combinations creates no spurious embeddings. At each step a single nonzero coefficient suffices even when other coefficients cancel.
+
+\section{Fixing the kernel}
+
+For a positive word $w$ of length $d$, let $L_w$ be its chain with $d$ vertices and $P e_{d-1}=0$ at the bottom. Thus the chain ends in the zero vector, with no root coordinate. Define
+\begin{equation}\label{universal}
+ K_\tau=\bigoplus_{\substack{w\text{ positive word}\\ |w|\ge1}} G(L_w)^{(\N)} .
+\end{equation}
+Each summand has rank $2|w|$. This group uses the fixed parameters $p,t$ and $\tau$ throughout. It is homogeneous of type $\tau$ by Lemma~\ref{heights} applied to the disjoint union of the zero-ended chains.
+
+\begin{proposition}\label{kernel}
+For the onto map $F$ of Lemma~\ref{forward}, $\ker h_F\cong K_\tau$.
+\end{proposition}
+\begin{proof}
+First choose representatives $s(w)$ for the fibres of $F$. Whenever $w$ has a real preimage use that preimage, which is unique among real vertices. Otherwise use the designated even-numbered tip for $w$. Thus all real vertices are representatives and the only representatives on extra chains are some of their tips.
+
+Delete the representatives from the list of source vertices. Each extra chain leaves a whole chain, a chain with its tip removed, or the empty list. Discard empty lists and call the remaining lists segments. Every word occurs on infinitely many segments because all odd-numbered copies survive intact. Number positions in each segment from zero, including when the original tip has been removed.
+
+Consider a segment beginning at $x$, and let $y=\pi_A^j(x)$ be its position $j$. Introduce the difference
+\begin{equation}\label{diff}
+     k_y=e_y-e_{\pi_A^j(s(Fx))}.
+\end{equation}
+The two vertices on the right have the same $F$-image and hence the same colour. The operator $P_A$ takes $k_y$ to the next difference in this segment or to zero at the bottom. Indeed $F$ preserves depth, as the root is the only vertex with colour zero. Both paths reach the root at the same step.
+
+We check the change of basis over $\Z$, where it is important to avoid infinite elimination. The second vertex in \eqref{diff} is either a representative or a segment position strictly earlier than $j$. For a real representative all its ancestors remain real. For a chosen tip, after $j>0$ steps the new vertex is at position $j-1$ of the segment left by deleting that tip. Consequently
+\begin{equation}\label{basis}
+  \{e_{s(w)}:w\in V_B\}\ \cup\
+  \{k_y:y\text{ a segment position}\}
+\end{equation}
+is a basis of the integral direct sum. It spans by induction on the position, using the representatives first. In a finite dependence take a nonzero coefficient on a difference of largest position. Its first coordinate receives no other contribution. All such coefficients must vanish and the representatives are independent. Both changes of coordinates are integral and send each finite vector to a finite vector.
+
+The map $T$ of Lemma~\ref{lift} takes representatives to distinct unit vectors and kills the differences. A pair in its rational kernel is therefore uniquely a pair of vectors on the positions, expressed in the $k_y$. The $R$-coefficient condition is equivalent in the two bases by integrality in both directions. The same statement holds over $\Z_p$ inside $\Q_p$ for the signal. In fact, if $J$ sends the unit vectors of the segments to the $k_y$, the colour and parent identities above give
+\[
+ \Phi_{V_A}(Jx,Jy)=J\Phi_{\mathrm{segments}}(x,y).
+\]
+This proves the isomorphism in \eqref{universal}. Notice that the proof has required no section of the parent maps.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{strong}]
+All groups are countable and torsion-free by construction. The coordinate vectors witness infinite rank, and Lemma~\ref{heights} gives the type and the trivial intersection. For the topological assertion take $L=(\Q^{(V)})^2$ on the common vertex set. For fixed $x,y$, the only graph-dependent term in \eqref{formula} is $Cy$. Its value depends on finitely many bits of $A$, from the finite tuples in the support of $y$. Thus membership is clopen in the input, giving continuity into $2^L$.
+
+For an actual inclusion $G_A\subseteq G_B$, the matrix of the inclusion on the $b_v$ is the identity. Proposition~\ref{intertwine} gives $C_A=C_B$. Reading the table at every two-entry tuple recovers the entire graph. This also proves injectivity and completes the theorem.
+\end{proof}
+
+\section{Consequences for classification}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Induced graph embeddability is a complete analytic quasi-order by Louveau and Rosendal \cite[Theorem~3.1]{lr}. Indeed their countable combinatorial trees are graphs, and an injective edge-preserving map between trees preserves nonedges, since an extra edge would close a cycle. To pass from subgroups of $L$ to tables on $\N$, list the members of $G_A$ in the order of a fixed enumeration of $L$ without repetitions. Finding any specified initial segment requires only finitely many membership tests. The transported sum of two elements is found by another terminating search. This gives continuous operation tables.
+
+The orientation in Theorem~\ref{strong} is worth tracking. Given any analytic quasi-order $\mathcal R$, reduce its converse to induced embeddability by a Borel map $a$. Then
+\[
+ x\mathrel{\mathcal R}y\ \Longleftrightarrow\ a(y)\emb a(x)\
+ \Longleftrightarrow\ G_{a(y)}\twoheadrightarrow G_{a(x)}\
+ \Longleftrightarrow\ G_{a(x)}\epi G_{a(y)} .
+\]
+Existence of an epimorphism is analytic since a function on $\N$ witnesses the countably many homomorphism identities and the countably many requirements of surjectivity. The same witnesses together with a bijective homomorphism onto the kernel prove analyticity for a prescribed countable kernel. A reduction of an analytic equivalence relation to the quotient quasi-order also reduces it to the intersection of that order with its converse.
+
+For the type with all heights infinite, the groups are divisible and torsion-free. They are rational vector spaces. A quotient exists exactly when the target dimension is at most the source dimension. Existence of $n$ rationally independent elements is Borel by testing integer linear combinations. These tests determine the dimension, including countably infinite dimension.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+For every proper type there exist fixed homogeneous groups $D,K$ of that type such that the set of homogeneous targets $E$ of the same type admitting an exact sequence
+\[
+ 0\longrightarrow K\longrightarrow D\longrightarrow E\longrightarrow0
+\]
+is analytic-complete under Borel reductions. Already on a compact family of target codes where no member embeds into $D$, the test is analytic-complete. Every epimorphism to a member of that family is nonsplit. The group $D$ is reduced and $\operatorname{Hom}(D,\Z)=0$.
 \end{corollary}
 \begin{proof}
-Take $H=G_{K_\omega}$ for the countably infinite complete graph. By \eqref{direction}, $G_B$ is a quotient of $H$ precisely when $B$ contains an infinite clique. This is an analytic-complete test: map a tree on $\N$ to the graph joining distinct comparable nodes, using isolated vertices for absent nodes on a fixed countable carrier. An infinite clique is an infinite chain of nodes, whose union is a branch; a branch supplies such a clique. Ill-foundedness is analytic-complete \cite[Section~27]{kechris}. The fixed-source quotient test is analytic by the same witness as above.
+Let $D=G_{K_\omega}$ for the countably infinite complete graph, and $K=K_\tau$. Given a tree $T\subseteq\N^{<\N}$, use a graph $B_T$ on the finite strings and one additional isolated vertex. Join two distinct strings precisely when they both belong to $T$ and one extends the other. Strings outside $T$ are isolated. The resulting group codes form a compact family by continuity and compactness of the space of trees.
 
-Every $G_A$ is reduced: an element of a divisible subgroup would lie in the rational spans for two distinct sort primes, whose intersection is zero. Also a homomorphism to $\Z$ vanishes on each $D_A(s)$ by divisibility at $p_s$, hence on $L_A$. Every element of $G_A$ has a positive integral multiple in $L_A$, forcing its image in $\Z$ to vanish.
+An infinite clique is a chain of unbounded lengths in $T$, and its union is a branch. Conversely the successive prefixes of a branch form a clique. Hence
+\begin{equation}\label{witness}
+ [T]\ne\varnothing\quad\Longleftrightarrow\quad
+ D\twoheadrightarrow G_{B_T}
+ \quad\Longleftrightarrow\quad
+ \exists\ (0\to K\to D\to G_{B_T}\to0)\ \text{exact}.
+\end{equation}
+Ill-foundedness of trees is analytic-complete \cite[Section~27]{kechris}. No group in this test family admits an injection back into $D$, by Lemma~\ref{root} and the isolated vertex. Thus all the epimorphisms here are nonsplit. Reducedness follows from the finite $p$-heights, and the calculation after Proposition~\ref{intertwine} gives the last assertion.
+\end{proof}
+
+The positive witnesses in \eqref{witness} have a further property. Give functions between countable structures the topology of pointwise convergence, with the underlying sets discrete. Write $\operatorname{Epi}(D,E)$ for the subspace of surjective homomorphisms.
+
+\begin{theorem}[Retraction onto the branch space]\label{effective}
+For each $T$ there are continuous maps
+\[
+ [T]\ \xrightarrow{\ \Lambda\ }\ \operatorname{Epi}(D,G_{B_T})\
+      \xrightarrow{\ \Delta\ }\ [T],\qquad \Delta\Lambda=1_{[T]} .
+\]
+Every map in the image of $\Lambda$ has kernel isomorphic to $K_\tau$. The retraction persists on the subspace of epimorphisms with that kernel type.
+
+For a computable representative $\tau$ of a proper type the presentations and maps can be chosen uniformly computably relative to $T$. In particular, there are two computable homogeneous groups of the type of $\Z$ with a surjection between them but no hyperarithmetic surjection. This holds with one source and with only a single prime allowed in ambient denominators.
+\end{theorem}
+\begin{proof}
+From a branch $z$ take the embedding $i\mapsto z\upharpoonright i$ of $K_\omega$ into $B_T$. Use the explicit chain assignment of Lemma~\ref{forward} and the induced map on both coordinates. This defines $\Lambda$. From an arbitrary epimorphism, run the least-child procedure of Lemma~\ref{root}, obtaining a sequence of distinct comparable strings. To find the $i$th digit of the branch, read until one of these strings has length greater than $i$. This gives $\Delta$. On an epimorphism constructed by $\Lambda$, each column used in the procedure is a unit vector. The recovered strings are exactly the specified prefixes. All searches for a given output coordinate terminate after finitely many queries. This proves the retraction and continuity on the indicated domains.
+
+For effectiveness, a computable profile here means that $q\mapsto\tau_q$ is computable with a separate symbol for infinity. Choose a computable transcendental $t$ in $\Z_p$ as follows. Enumerate all nonzero integral polynomials. Inside the current residue ball find a nonnegative integer $a$ at which the next polynomial $F$ does not vanish. The ball contains infinitely many candidates and only finitely many roots. Refine to the residue class of $a$ modulo $p^m$, with $m$ strictly larger than both the previous precision and $v_p(F(a))$. No point of the new ball is a root of $F$. The nested balls determine the desired computable $t$.
+
+Membership of a rational pair in $G_A$ is decidable relative to $A$. For $R$ only primes dividing the denominators need to be tested. For each signal coordinate clear its rational denominators by a positive integer $b$. The integral polynomial so obtained must vanish modulo $p^{v_p(b)}$ at $t$, a finite test. The ordered enumeration used in Theorem~\ref{main} now gives computable tables and translations in both directions. To apply the least-child procedure one reads the rational coordinates of the image of $b_v$. They can be recovered by finite search in the target enumeration. Thus the two continuous maps are computable with the stated oracle. Choosing representatives in the kernel proof plays no part in these algorithms.
+
+Take the computable tree of all finite strictly descending sequences in a computable Harrison ordering \cite[Theorem~VI.6]{mont}. It has a branch and no hyperarithmetic branch, so $\Delta$ excludes every hyperarithmetic epimorphism. More generally, the effective tree normal form \cite[Corollary~IV.6 and Theorem~IV.8]{mont} and \eqref{witness} show that the fixed-source test is lightface $\Sigma^1_1$-complete on indices of computable presentations, even if the reduction must output members of this family. For the upper bound, totality of the tables and the group axioms are arithmetical, and existence of the function witnessing an epimorphism is a single existential real quantifier. The same argument allows a second witness for the prescribed kernel.
 \end{proof}
 
 \begin{proposition}\label{finite}
-For countable torsion-free abelian groups the epimorphism test with source of finite rational rank and arbitrary target is Borel.
+The epimorphism test for torsion-free abelian groups becomes Borel if the source has finite rational rank.
 \end{proposition}
 \begin{proof}
-In the source $G$ choose a finite tuple $a_1,\ldots,a_d$ forming a basis after rationalization. Such tuples are recognized by countably many arithmetic tests on group elements: integral independence and, for each $x\in G$, an equation $mx=\sum_i n_i a_i$ with $m>0$ and $n_i\in\Z$. The empty tuple covers rank zero. A proposed image tuple $b_1,\ldots,b_d$ in $H$ determines a rational linear map. It restricts to a homomorphism $G\to H$ precisely if for every $x$ there exist $y\in H$ and coefficients as above satisfying both
+Choose a finite tuple $a_1,\ldots,a_d$ in the source forming a basis after rationalization. This is a countable search using integral independence and the requirement that each $x$ satisfy $mx=\sum_i n_i a_i$ for some $m>0$ and $n_i\in\Z$. A proposed tuple of images $b_i$ determines a rational linear map. It gives an epimorphism of the groups precisely when each $x$ admits some $y$, and each $y$ admits some $x$, satisfying
 \[
- mx=\sum_i n_i a_i,\qquad my=\sum_i n_i b_i .
+ mx=\sum_i n_i a_i,\qquad my=\sum_i n_i b_i
 \]
-The image $y$ is uniquely determined by the rational linear map and torsion-freeness. Surjectivity says that for every $y$ such an $x$ and coefficients exist. All these quantifiers range over countable carriers. Taking the countable union over lengths and candidate tuples gives a Borel test.
+with common coefficients of the indicated kind. Torsion-freeness makes the value of $y$ unique for a given $x$. These are countable quantified tests on the tables.
 \end{proof}
 
-\begin{corollary}
-Topological group embeddability of compact connected metrizable abelian groups is a complete analytic quasi-order.
+\begin{corollary}\label{compact}
+Topological group embeddability of compact connected metrizable abelian groups is a complete analytic quasi-order. On a family witnessing completeness all positive instances admit an embedding with the same quotient up to topological isomorphism.
 \end{corollary}
 \begin{proof}
-Use closed subgroups of the countable torus $\T^{\N}$ as codes. The character group $\widehat G$ of a discrete group on $\N$ is realized there by the equations $\chi(i+j)=\chi(i)\chi(j)$. These give a closed incidence set in the product of the space of group laws with the compact torus. Whether its compact fiber meets a fixed compact set is closed by projection. Testing an open set is a countable union of such tests, giving a Borel map to the compact hyperspace. For abelian $G$, Pontryagin duality makes $\widehat G$ connected exactly when $G$ is torsion-free and takes epimorphisms exactly to topological embeddings in the reverse direction \cite{lmn}. Thus $H\epi G$ exactly when $\widehat H$ embeds into $\widehat G$. Embeddability is analytic on these codes: a witness is a closed subgroup of the product whose first projection is the domain and whose two projections are injective. The required conditions are Borel by compactness, for example by testing distances at least $1/n$ between points in a projection fiber. Compactness makes the induced injective homomorphism a topological embedding.
+Use closed subgroups of the countable torus $\T^{\N}$ as codes. The character group $\widehat G$ of a countable discrete abelian group on $\N$ is the compact set of solutions of $\chi(i+j)=\chi(i)\chi(j)$. These equations define a closed incidence set in the product of the space of laws with the compact torus. The set of laws whose fibre meets a specified compact set is closed by projection. Open sets are countable unions of compact sets, giving a Borel map to the hyperspace.
+
+Pontryagin duality takes torsion-free groups to connected compact groups and takes a short exact sequence to a short exact sequence with the arrows reversed \cite{lmn}. Apply this to Theorem~\ref{strong}. The common quotient is $\widehat K_\tau$. Embeddability itself is analytic. A closed subgroup of the product witnesses it when the first projection is onto the domain and both coordinate projections are injective. These conditions are Borel, as failure of injectivity is witnessed by two points at distance at least $1/n$ in a common fibre for some $n$. A continuous bijection from a compact space to a Hausdorff space is a homeomorphism onto its image.
 \end{proof}
 
-\noindent\textbf{Acknowledgment.} I chose to pursue an explicit open question in mathematical logic whose full statement could be tested against a concrete construction. Astra, an OpenAI system, developed the diagram construction and the proofs and assisted in preparing this manuscript.
+\section{Formal verification}
 
+The accompanying \href{https://github.com/GhoulRabbit/abelian-group-epimorphisms/tree/v2/lean}{Lean development} works with actual additive subgroups of two rational direct sums and unrestricted additive homomorphisms. In the namespace \textit{OnePrime}, \textit{prescribed\_reduction} gives a single choice of the scalar, continuous injective subgroup codes, the type statements and the epimorphism equivalences with and without the specified kernel. The isomorphism \textit{uniformKernel} identifies the group defined by zero-ended chains with the actual kernel. Theorems \textit{same\_direction}, \textit{prescribed\_source} and \textit{never\_split} give the two injective tests, the infinite-clique test and the obstruction to a section.
+
+For the reverse implication the formal proof uses a shorter portion of Proposition~\ref{intertwine}. It reads the two operator identities on the basis and proves that the constants detect every output coordinate of a surjection by approximation modulo powers of $p$. The full description of the coefficient ring, the descriptive-set-theoretic consequences, the effective retraction and duality are proved in the text. The verification record gives the toolchain, source hashes and dependencies of the checked declarations.
+
+\section*{Acknowledgment}
+I chose to pursue an explicit question in mathematical logic and asked to revisit the proof under formal verification. Astra, an OpenAI system, developed the initial diagram argument. In this revision Astra devised the single-prime construction, the common-kernel argument and the witness maps, wrote the Lean development, ran the checks and prepared the manuscript.
+
+
+\Needspace{16\baselineskip}
 \begin{thebibliography}{9}
-\bibitem{glnp} S.~Gao, F.~Li, A.~Nies and G.~Paolini, \emph{The epimorphism relation among countable groups is a complete analytic quasi-order}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), e70375, Question~1.2. \href{https://doi.org/10.1112/blms.70375}{doi:10.1112/blms.70375}; \href{https://arxiv.org/abs/2511.06517}{arXiv:2511.06517}.
+\bibitem{corner} A.~L.~S.~Corner, \emph{Every countable reduced torsion-free ring is an endomorphism ring}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{13} (1963), 687--710. \href{https://doi.org/10.1112/plms/s3-13.1.687}{doi:10.1112/plms/s3-13.1.687}.
+\bibitem{glnp} S.~Gao, F.~Li, A.~Nies and G.~Paolini, \emph{The epimorphism relation among countable groups is a complete analytic quasi-order}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), e70375, Question~1.2. \href{https://doi.org/10.1112/blms.70375}{doi:10.1112/blms.70375}. \href{https://arxiv.org/abs/2511.06517}{arXiv:2511.06517}.
 \bibitem{lr} A.~Louveau and C.~Rosendal, \emph{Complete analytic equivalence relations}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{357} (2005), 4839--4866. \href{https://doi.org/10.1090/S0002-9947-05-04005-5}{doi:10.1090/S0002-9947-05-04005-5}.
 \bibitem{ps} G.~Paolini and S.~Shelah, \emph{Torsion-free abelian groups are faithfully Borel complete and pure embeddability is a complete analytic quasi-order}, Sci.\ China Math.\ \textbf{68} (2025), 2809--2814. \href{https://doi.org/10.1007/s11425-024-2401-0}{doi:10.1007/s11425-024-2401-0}.
 \bibitem{kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{doi:10.1007/978-1-4612-4190-4}.
+\bibitem{mont} A.~Montalb\'an, \emph{Computable Structure Theory: Beyond the Arithmetic}, revised draft of 22 April 2025, Chapters~IV and~VI. \href{https://math.berkeley.edu/~antonio/CSTpart2.pdf}{Author's manuscript}.
 \bibitem{lmn} M.~Lupini, A.~Melnikov and A.~Nies, \emph{Computable topological abelian groups}, J.~Algebra \textbf{615} (2023), 278--327. \href{https://doi.org/10.1016/j.jalgebra.2022.10.003}{doi:10.1016/j.jalgebra.2022.10.003}.
 \end{thebibliography}
 \end{document}

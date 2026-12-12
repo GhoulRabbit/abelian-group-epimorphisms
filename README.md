@@ -1,8 +1,17 @@
 # Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-12 · [Version 1, 2026-12-06](https://github.com/GhoulRabbit/abelian-group-epimorphisms/tree/e68a6e566f4a7dc197fc3e07cbf11906e0af8efd)
 
-[Paper page and citation](https://ghoulrabbit.github.io/abelian-group-epimorphisms/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex)
+[Paper page and citation](https://ghoulrabbit.github.io/abelian-group-epimorphisms/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
+
+## Version 2
+
+For each fixed proper height type a continuous graph construction makes epimorphisms, injections and pure embeddings in the same direction equivalent. All positive instances admit epimorphisms with one common kernel up to isomorphism. The type with all heights infinite gives a Borel test.
+
+[EpiMain.lean](lean/EpiMain.lean) gives the prescribed-type and fixed-source theorems. [EpiKernel.lean](lean/EpiKernel.lean) constructs an isomorphism with the fixed kernel. [EpiMonic.lean](lean/EpiMonic.lean) proves the two injective tests. The paper uses these results to obtain complete analytic quasi-orders and realizes branch finding as a retract of epimorphism finding. The effective retraction and Pontryagin duality are treated in the text.
+
+第 2 版给出了固定高度类型的分类。对每个至少有一个有限高度的类型，即使要求所有非零元素的类型相同，商群关系仍是完备解析拟序。构造中，单射、纯嵌入、满射和指定核同构类型的满射同时存在或同时不存在。还可固定源群和核，让求满射等价于求树上的无限分支，且所有满射都不分裂。Lean 重编通过 25 个模块，核查了 81 处声明的公理依赖。
+
 
 ## Is the epimorphism relation a complete analytic quasi-order on the Borel space of countable abelian groups? What if both groups are torsion-free?
 
@@ -16,4 +25,4 @@ Yes in both cases. For countable graphs A and B, the group constructed from A su
 
 **Subject areas** · Mathematical logic · Descriptive set theory · Countable abelian groups · Torsion-free abelian groups · Epimorphism relation · Borel reducibility · Complete analytic quasi-order
 
-**Citation** · Zirun Nie, *Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order*, preprint, 2026. [Paper page](https://ghoulrabbit.github.io/abelian-group-epimorphisms/) · [Citation file](CITATION.cff).
+**Citation** · Zirun Nie, *Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order*, preprint, version 2, 2026. [Paper page](https://ghoulrabbit.github.io/abelian-group-epimorphisms/) · [Citation file](CITATION.cff).
