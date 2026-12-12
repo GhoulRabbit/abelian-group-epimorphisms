@@ -1,0 +1,114 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+EpiBasis.lean  SHA-256 7ab727685f0ce749e868435bd084ddae4fb35e1f868f4a5dad6bd820bf24332f
+  OnePrime.Differences.reflect [Classical.choice, Quot.sound, propext]
+  OnePrime.Differences.injective [Classical.choice, Quot.sound, propext]
+  OnePrime.Differences.onto_kernel [Classical.choice, Quot.sound, propext]
+EpiChainSignals.lean  SHA-256 03b2dca2bf2d731ce4ff8ddd5fb219200aca87f806fa6a63e7841cb4bda8ef45
+  OnePrime.weigh_diff [Classical.choice, Quot.sound, propext]
+  OnePrime.parent_diff [Classical.choice, Quot.sound, propext]
+  OnePrime.signal_diff [Classical.choice, Quot.sound, propext]
+EpiChains.lean  SHA-256 b3a3308abca04d3912f02c4fb747d83b0bf9eae0ad1bcf66f7fe130678aaab6c
+  OnePrime.respects_extend [Classical.choice, Quot.sound, propext]
+  OnePrime.extend_tip [Classical.choice, Quot.sound, propext]
+  OnePrime.extend_onto [Classical.choice, Quot.sound, propext]
+EpiCodes.lean  SHA-256 db4d57b3831161ad26aab54c908cff9572b28b88c36c60a8add1e3ffba9aa2c1
+  OnePrime.code_continuous [Classical.choice, Quot.sound, propext]
+  OnePrime.inclusion_rigid [Classical.choice, Quot.sound, propext]
+  OnePrime.code_injective [Classical.choice, Quot.sound, propext]
+EpiCompare.lean  SHA-256 5b2d406678778d7f71563d33ab79e7a146bff9905fdb40df26c47e8175bad36f
+  OnePrime.evaluate [Classical.choice, Quot.sound, propext]
+  OnePrime.read_packet [Classical.choice, Quot.sound, propext]
+EpiContinuity.lean  SHA-256 625b9ee55108d5b331b1eb768aec10deae1fe5885bb10d7f6d5018110235fce8
+  OnePrime.carry [Classical.choice, Quot.sound, propext]
+  OnePrime.read_row [Classical.choice, Quot.sound, propext]
+  OnePrime.read_base [Classical.choice, Quot.sound, propext]
+EpiDensity.lean  SHA-256 974cbfcb129746faeeafd18529cacd47866b4e5ed17cce67b5b707e0a4f2ff23
+  OnePrime.dense_bases [Classical.choice, Quot.sound, propext]
+  OnePrime.invisible [Classical.choice, Quot.sound, propext]
+  OnePrime.reached [Classical.choice, Quot.sound, propext]
+EpiFrame.lean  SHA-256 38a2195d366e1ac19de362ceecb4d84b4eeac2bda04cbbd58c89024eb81563b9
+  OnePrime.push_mem [Classical.choice, Quot.sound, propext]
+  OnePrime.lift_nonzero [Classical.choice, Quot.sound, propext]
+  OnePrime.Matrix.child [Classical.choice, Quot.sound, propext]
+EpiGroup.lean  SHA-256 efef7d5d370c20227f98c4b13f73a6f4b15edccf61ee48fd5358ef9a07fe26cd
+  OnePrime.phi_int [Classical.choice, Quot.sound, propext]
+  OnePrime.phi_base [Classical.choice, Quot.sound, propext]
+  OnePrime.phi_mark [Classical.choice, Quot.sound, propext]
+EpiKernel.lean  SHA-256 c0f2142c5afde36be5ddc4a3bb4da081b53c61c322a3e57e486bd91b8a515658
+  OnePrime.Differences.both_onto [Classical.choice, Quot.sound, propext]
+  OnePrime.both_mem [Classical.choice, Quot.sound, propext]
+  OnePrime.uniformKernel [Classical.choice, Quot.sound, propext]
+  OnePrime.fixed_kernel [Classical.choice, Quot.sound, propext]
+EpiMain.lean  SHA-256 107242c05cc4f2068d77f61022f47a238439adf35bfc9bc75850af320d57305d
+  OnePrime.prescribed_reduction [Classical.choice, Quot.sound, propext]
+  OnePrime.prescribed_source [Classical.choice, Quot.sound, propext]
+  OnePrime.never_split [Classical.choice, Quot.sound, propext]
+EpiMonic.lean  SHA-256 b6892b7aadb5430ce94819e636838a2aba2bd0ebbe6c29b2fcdd079a430e5b87
+  OnePrime.pure_send [Classical.choice, Quot.sound, propext]
+  OnePrime.monic_extract [Classical.choice, Quot.sound, propext]
+  OnePrime.same_direction [Classical.choice, Quot.sound, propext]
+  OnePrime.no_section [Classical.choice, Quot.sound, propext]
+EpiPartners.lean  SHA-256 4c394d38c5c8b16a5e6f2e16a38e0af1574cf32b412df5b32ccb3e8e1df4809f
+  OnePrime.same_image [Classical.choice, Quot.sound, propext]
+  OnePrime.end_pair [Classical.choice, Quot.sound, propext]
+  OnePrime.earlier_ancestor [Classical.choice, Quot.sound, propext]
+EpiPath.lean  SHA-256 6f4710f3c241d4454dee83e2876874b6f874be470e0c91d699c383f68a2cf72e
+  OnePrime.follow [Classical.choice, Quot.sound, propext]
+  OnePrime.no_extra [Classical.choice, Quot.sound, propext]
+  OnePrime.extract [Classical.choice, Quot.sound, propext]
+EpiPlaces.lean  SHA-256 37fe1d29753679e0f4ff89b476e1eeda1b106d565da0520eacf79285b16dccaa
+  OnePrime.pos_injective [Classical.choice, Quot.sound, propext]
+  OnePrime.all_places [Classical.choice, Quot.sound, propext]
+  OnePrime.left_path [Classical.choice, Quot.sound, propext]
+EpiPowers.lean  SHA-256 44a8e0f69124d2bd9047ef8c0f2121bdb3c3ac53833edad90ac0bd37a1b33cdf
+  OnePrime.phi_injective [Classical.choice, Quot.sound, propext]
+  OnePrime.p_power [Classical.choice, Quot.sound, propext]
+  OnePrime.finite_height [Classical.choice, Quot.sound, propext]
+  OnePrime.away [Classical.choice, Quot.sound, propext]
+  OnePrime.contract [Classical.choice, Quot.sound, propext]
+EpiPrime.lean  SHA-256 0c3bfd88cedb9551b2e771b6d33b6fb50ca63d41c9d4bcace7f85c4765e409cf
+  OnePrime.key_exists [Classical.choice, Quot.sound, propext]
+  OnePrime.vanishes [Classical.choice, Quot.sound, propext]
+  OnePrime.approx [Classical.choice, Quot.sound, propext]
+  OnePrime.approximate_any [Classical.choice, Quot.sound, propext]
+EpiProfile.lean  SHA-256 50127fa9369ef92da8e2724c683499af0086095f2c79d646e862fb12ac248d59
+  OnePrime.bound_scale [Classical.choice, Quot.sound, propext]
+  OnePrime.entry [Classical.choice, Quot.sound, propext]
+  OnePrime.eventually_usable [Classical.choice, Quot.sound, propext]
+  OnePrime.usable_test [Classical.choice, Quot.sound, propext]
+EpiPure.lean  SHA-256 771d3da3abaea9fe9ad1d312c1716b9723f27b5097292479f5f655f65ff41ecd
+  OnePrime.pure_kernel [Classical.choice, Quot.sound, propext]
+  OnePrime.common_type [Classical.choice, Quot.sound, propext]
+EpiReduction.lean  SHA-256 0b74c08120e278fb3eecc315fd6f76289b7971c6542fd3db4ffbd7fbc115abcf
+  OnePrime.model_countable [Classical.choice, Quot.sound, propext]
+  OnePrime.model_infinite [Classical.choice, Quot.sound, propext]
+  OnePrime.model_torsion_free [Classical.choice, Quot.sound, propext]
+  OnePrime.reduction [Classical.choice, Quot.sound, propext]
+  OnePrime.one_prime [Classical.choice, Quot.sound, propext]
+EpiSignal.lean  SHA-256 7e00314cb4c7a712060fe3714138603581835594d30fd7518e7de5ea7b6ea6b1
+  OnePrime.signal_at [Classical.choice, Quot.sound, propext]
+  OnePrime.signal_natural [Classical.choice, Quot.sound, propext]
+  OnePrime.signal_scale [Classical.choice, Quot.sound, propext]
+  OnePrime.signal_top [Classical.choice, Quot.sound, propext]
+EpiSlots.lean  SHA-256 ec49db779ad83961b630b02309cfb0d0a44f1993508654fbd8fb326874fc22e0
+  OnePrime.rep_image [Classical.choice, Quot.sound, propext]
+  OnePrime.rep_real [Classical.choice, Quot.sound, propext]
+  OnePrime.slots_infinite [Classical.choice, Quot.sound, propext]
+EpiTransport.lean  SHA-256 e00e5907eb0e42e4ae93726b795f7296c997e5fd11c8b5c94bcf40df1f953fe1
+  OnePrime.repair [Classical.choice, Quot.sound, propext]
+  OnePrime.send_constant [Classical.choice, Quot.sound, propext]
+  OnePrime.send_surjective [Classical.choice, Quot.sound, propext]
+EpiTuples.lean  SHA-256 c4d34351a33fd17fe3cdb1b14b3fb5c86753a05ba3b7c933991147839591a0d9
+  OnePrime.match_table [Quot.sound, propext]
+  OnePrime.recover_edges [Quot.sound, propext]
+  OnePrime.climb [Classical.choice, Quot.sound, propext]
+EpiType.lean  SHA-256 22eb0bc2669be780dd005877b2d1c68859c7d675a862b1b4a7ef9e17767c2622
+  OnePrime.away_test [Classical.choice, Quot.sound, propext]
+  OnePrime.homogeneous [Classical.choice, Quot.sound, propext]
+
+25 local modules passed.
+Exit status 0.
