@@ -3,18 +3,25 @@
 \usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
-\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathbb N}
 \newcommand{\T}{\mathbb T}\newcommand{\emb}{\sqsubseteq_{\rm ind}}
 \newcommand{\epi}{\leq_{\rm epi}}\newcommand{\aug}{\varepsilon}
 \hypersetup{pdftitle={Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Epimorphisms of countable torsion-free abelian groups form a complete analytic quasi-order\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
 We answer Question~1.2 of Gao, Li, Nies and Paolini. The quotient relation on countable abelian groups is a complete analytic quasi-order. The same holds on homogeneous torsion-free groups of any prescribed type except the divisible type. We construct a continuous family in which an epimorphism, a monomorphism and a pure monomorphism in the same direction give equivalent tests. All positive instances admit one fixed isomorphism type of kernel, a direct sum of finite-rank groups. We can also fix the source and realize the problem of finding a branch through any tree on the naturals as the problem of finding an epimorphism. In that family every epimorphism fails to split. The construction encodes two operators at one prime. A Lean formalization includes the fixed-kernel theorem and the prescribed-type reduction.
